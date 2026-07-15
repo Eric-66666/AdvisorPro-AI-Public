@@ -1,0 +1,69 @@
+<mat-toolbar>
+    <span>Clients</span>
+    <span class="spacer"></span>
+    <button mat-button (click)="onCreate()">Create Client</button>
+</mat-toolbar>
+
+<div class="content">
+    <div *ngIf="loading" class="loading">
+        <mat-spinner mode="indeterminate"></mat-spinner>
+    </div>
+
+    <div *ngIf="error" class="error">
+        {{ error }}
+    </div>
+
+    <div class="empty" *ngIf="!loading && !error && clients.length === 0">
+        <h3>No clients yet</h3>
+        <p>Create your first client to start tracking portfolios</p>
+    </div>
+
+    <table mat-table [dataSource]="clients" class="mat-elevation-z2" *ngIf="!loading && !error && clients.length > 0">
+
+        <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef> Name </th>
+            <td mat-cell *matCellDef="let client"> {{client.name}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef> Email </th>
+            <td mat-cell *matCellDef="let client"> {{client.email}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="phone">
+            <th mat-header-cell *matHeaderCellDef> Phone </th>
+            <td mat-cell *matCellDef="let client"> {{client.phone || '-'}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="riskLevel">
+            <th mat-header-cell *matHeaderCellDef> RiskLevel </th>
+            <td mat-cell *matCellDef="let client"> {{client.riskLevel}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="createdAt">
+            <th mat-header-cell *matHeaderCellDef> CreatedAt </th>
+            <td mat-cell *matCellDef="let client"> {{client.createdAt | date:'yyyy-MM-dd'}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> Actions </th>
+            <td mat-cell *matCellDef="let client">
+                <button mat-icon-button color="primary" (click)="onView(client)">
+                    <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="primary" (click)="onInvestments(client)">
+                    <mat-icon>trending_up</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" (click)="onDelete(client)">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </td>
+        </ng-container>
+
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+
+</div>

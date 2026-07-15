@@ -1,0 +1,166 @@
+<mat-card>
+    <h2>{{ isEditMode ? 'Edit Client' : 'Create Client'}}</h2>
+
+    <div *ngIf="loading" class="loading">
+        <mat-spinner mode="indeterminate"></mat-spinner>
+    </div>
+
+    <div *ngIf="error" class="error">
+        {{ error }}
+    </div>
+
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" *ngIf="!loading">
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="name">
+            <mat-error *ngIf="form.get('name')?.hasError('required')">
+                Name is required
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email">
+            <mat-error *ngIf="form.get('email')?.hasError('required')">
+                Email is required
+            </mat-error>
+            <mat-error *ngIf="form.get('email')?.hasError('email')">
+                Invalid Email
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Phone</mat-label>
+            <input matInput formControlName="phone">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Risk Level</mat-label>
+            <mat-select formControlName="riskLevel">
+                <mat-option *ngFor="let level of riskLevel" [value]="level">{{level}}</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Investment Preferences</mat-label>
+            <textarea matInput rows="3" formControlName="investmentPreferences"></textarea>
+        </mat-form-field>
+
+        <div class="buttons">
+            <button type="submit" matButton="elevated" [disabled]="saving">
+                {{isEditMode ? "Save" : "Create"}}
+            </button>
+
+            <button type="button" matButton [disabled]="saving" (click)="onCancel()">
+                Cancel
+            </button>
+        </div>
+    </form>
+</mat-card>
+
+<mat-card class="ai-card" *ngIf="isEditMode">
+    <h2>AI Assistant</h2>
+
+    <button type="button" matButton="elevated" (click)="onGenerateAiSummary()" [disabled]="aiLoading">
+        {{ aiLoading ? 'Generating...' : 'Generate AI Summary' }}
+    </button>
+
+    <div *ngIf="aiLoading" class="loading">
+        <mat-spinner mode="indeterminate"></mat-spinner>
+    </div>
+
+    <div *ngIf="aiError" class="error">
+        {{ aiError }}
+    </div>
+
+    <div *ngIf="aiSummary && !aiLoading" class="ai-result">
+        <section>
+            <h3>Summary</h3>
+            <p>{{ aiSummary.summary }}</p>
+        </section>
+
+        <section *ngIf="aiSummary.keyInsights.length">
+            <h3>Key Insights</h3>
+            <ul>
+                <li *ngFor="let insight of aiSummary.keyInsights">{{ insight }}</li>
+            </ul>
+        </section>
+
+        <section *ngIf="aiSummary.riskWarnings.length">
+            <h3>Risk Warnings</h3>
+            <ul>
+                <li *ngFor="let warning of aiSummary.riskWarnings">{{ warning }}</li>
+            </ul>
+        </section>
+
+        <section *ngIf="aiSummary.suggestedNextSteps.length">
+            <h3>Suggested Next Steps</h3>
+            <ul>
+                <li *ngFor="let step of aiSummary.suggestedNextSteps">{{ step }}</li>
+            </ul>
+        </section>
+
+        <div *ngIf="aiSummary.generatedAt" class="generated-at">
+            Generated At: {{ aiSummary.generatedAt | date:'medium' }}
+        </div>
+    </div>
+
+    <section class="rag-section">
+        <h2>Document Q&A</h2>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Document Title</mat-label>
+            <input matInput [(ngModel)]="ragSourceTitle" [ngModelOptions]="{ standalone: true }">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Document Text</mat-label>
+            <textarea matInput rows="6" class="rag-textarea" [(ngModel)]="ragDocumentText"
+                [ngModelOptions]="{ standalone: true }"></textarea>
+        </mat-form-field>
+
+        <button type="button" matButton="elevated" (click)="onIngestRagDocument()" [disabled]="ragIngestLoading">
+            {{ ragIngestLoading ? 'Ingesting...' : 'Ingest Document' }}
+        </button>
+
+        <div *ngIf="ragIngestError" class="error">
+            {{ ragIngestError }}
+        </div>
+
+        <div *ngIf="ragIngestResult" class="rag-result">
+            Ingested {{ ragIngestResult.chunksStored }} chunks from "{{ ragIngestResult.sourceTitle }}".
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width rag-question">
+            <mat-label>Question</mat-label>
+            <textarea matInput rows="3" [(ngModel)]="ragQuestion" [ngModelOptions]="{ standalone: true }"></textarea>
+        </mat-form-field>
+
+        <button type="button" matButton="elevated" (click)="onAskRagQuestion()" [disabled]="ragQueryLoading">
+            {{ ragQueryLoading ? 'Generating answer...' : 'Ask Documents' }}
+        </button>
+
+        <div *ngIf="ragQueryError" class="error">
+            {{ ragQueryError }}
+        </div>
+
+        <div *ngIf="ragAnswer" class="rag-answer">
+            <h3>Answer</h3>
+            <p>{{ ragAnswer.answer }}</p>
+
+            <div *ngIf="ragAnswer.sources.length">
+                <h3>Sources</h3>
+                <ul class="sources-list">
+                    <li *ngFor="let source of ragAnswer.sources">
+                        {{ source.sourceTitle }} - chunk {{ source.chunkIndex }}
+                    </li>
+                </ul>
+            </div>
+
+            <div *ngIf="ragAnswer.generatedAt" class="generated-at">
+                Generated At: {{ ragAnswer.generatedAt | date:'medium' }}
+            </div>
+        </div>
+    </section>
+</mat-card>

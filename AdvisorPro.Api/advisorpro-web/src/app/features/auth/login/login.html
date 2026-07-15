@@ -1,0 +1,38 @@
+<mat-card class="login-card">
+    <h2>Login</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email">
+            <mat-error *ngIf="form.get('email')?.hasError('required')">
+                Email is required
+            </mat-error>
+            <mat-error *ngIf="form.get('email')?.hasError('email')">
+                Invalid email
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Password</mat-label>
+
+            <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+
+            <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+                <mat-icon>{{hidePassword ? 'visibility' : 'visibility_off'}}</mat-icon>
+            </button>
+
+            <mat-error *ngIf="form.get('password')?.hasError('required')">
+                Password is required
+            </mat-error>
+        </mat-form-field>
+
+        <div class="error" *ngIf="error">
+            {{error}}
+        </div>
+
+        <button type="submit" matButton="elevated" [disabled]="loading" class="full-width">
+            {{loading ? 'Logging in...' : 'Login'}}
+        </button>
+    </form>
+</mat-card>

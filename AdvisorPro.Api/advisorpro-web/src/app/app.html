@@ -1,0 +1,17 @@
+<mat-toolbar>
+    <span>AdvisorPro</span>
+
+    <span class="spacer"></span>
+
+    <a matButton routerLink="/users" *ngIf="authService.isAdmin()">User Management</a>
+
+    <span class="user" *ngIf="authService.email()">
+        {{authService.email()}}
+    </span>
+
+    <button matButton (click)="onLogout()" *ngIf="isLoggedIn()">Logout</button>
+</mat-toolbar>
+
+<div class="page">
+    <router-outlet></router-outlet>
+</div>

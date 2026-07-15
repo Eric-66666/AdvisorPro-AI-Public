@@ -1,0 +1,25 @@
+.spacer {
+    flex: 1 1 auto;
+}
+
+.content {
+    padding: 16px;
+}
+
+.loading,
+.error {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.empty {
+    text-align: center;
+    padding: 48px 16px;
+    opacity: 0.85;
+
+    h3 {
+        margin: 0 0 8px;
+    }
+}

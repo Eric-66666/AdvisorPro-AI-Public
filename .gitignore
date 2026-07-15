@@ -1,0 +1,45 @@
+# .NET build outputs
+**/bin/
+**/obj/
+
+# ASP.NET Core secrets & config
+AdvisorPro.Api/appsettings.json
+**/appsettings.Development.json
+**/appsettings.Production.json
+**/appsettings.Local.json
+**/secrets.json
+
+# Frontend (Angular)
+**/node_modules/
+**/dist/
+**/.angular/
+
+# IDE / OS
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment variables / API keys
+.env
+.env.*
+*.env
+!.env.example
+!**/.env.example
+
+# Docker local overrides
+docker-compose.override.yml
+docker-compose.local.yml
+
+# Python
+**/__pycache__/
+**/.venv/
+**/venv/
+**/*.pyc
+**/.pytest_cache/
+
+# Local vector database
+ai-service/chroma_db/
